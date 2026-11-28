@@ -82,7 +82,7 @@ Discord IDs on the bot host:
 | --- | --- |
 | `DISCORD_REMINDERS_CHANNEL_ID` | Announcement channel for all event reminders |
 | `DISCORD_REMINDERS_ROLE_ID` | Dedicated opt-in role shared by daily and weekly reminders |
-| `DISCORD_BOT_SETTINGS_CHANNEL_ID` | Channel where members turn reminder pings on or off |
+| `reminder_channel_id` | Channel where an admin posts the opt-in buttons with `/reminder-settings` |
 
 Give members view access to the announcement channel. Disable posting and
 thread creation/replies for ordinary members there, and allow posting for the

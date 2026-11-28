@@ -1,4 +1,5 @@
 import { ActionRowBuilder, ButtonBuilder, ButtonStyle, MessageFlags, PermissionFlagsBits, SlashCommandBuilder } from 'discord.js';
+import { reminderSettingsChannelId } from '../../reminder-settings.js';
 
 export default {
     data: new SlashCommandBuilder()
@@ -7,7 +8,7 @@ export default {
         .setDefaultMemberPermissions(PermissionFlagsBits.Administrator),
     async execute(interaction) {
         if (!interaction.inGuild() || !interaction.memberPermissions?.has(PermissionFlagsBits.Administrator)
-            || interaction.channelId !== process.env.DISCORD_BOT_SETTINGS_CHANNEL_ID) {
+            || interaction.channelId !== reminderSettingsChannelId()) {
             await interaction.reply({ content: 'An admin can post this panel in the bot settings channel.', flags: MessageFlags.Ephemeral });
             return;
         }

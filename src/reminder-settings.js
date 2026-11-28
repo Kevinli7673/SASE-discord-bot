@@ -1,11 +1,15 @@
 import { MessageFlags } from 'discord.js';
 
+export function reminderSettingsChannelId(env = process.env) {
+    return env.reminder_channel_id?.trim() || env.REMINDER_CHANNEL_ID?.trim() || env.DISCORD_BOT_SETTINGS_CHANNEL_ID?.trim();
+}
+
 export async function handleReminderButton(interaction, env = process.env) {
     const enable = interaction.customId === 'reminder:enable';
     if (!enable && interaction.customId !== 'reminder:disable') return;
 
     await interaction.deferReply({ flags: MessageFlags.Ephemeral });
-    if (!interaction.inGuild() || interaction.channelId !== env.DISCORD_BOT_SETTINGS_CHANNEL_ID) {
+    if (!interaction.inGuild() || interaction.channelId !== reminderSettingsChannelId(env)) {
         await interaction.editReply('Use the reminder buttons in the bot settings channel.');
         return;
     }
